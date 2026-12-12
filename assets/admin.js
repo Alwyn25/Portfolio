@@ -5,17 +5,20 @@
 (function(){
 const app = document.getElementById('app');
 const HDR = { 'content-type': 'application/json', 'x-requested-with': 'portfolio-admin' };
-const LABELS = { site: 'Site, hero & about', systems: 'Flagship systems', experience: 'Experience', projects: 'Projects & case studies', skills: 'Stack', customSections: 'Custom sections' };
+const LABELS = { site: 'Site, hero & about', systems: 'Flagship systems', experience: 'Experience', education: 'Education', certificates: 'Certificates & transcripts', projects: 'Projects & case studies', skills: 'Stack', customSections: 'Custom sections' };
 const HINTS = {
   site: 'Hero text, typed roles, stats, about, photos, writing, contact and footer. Text supports **bold**.',
   systems: 'Cards in the "Flagship systems" section. <slug> links to /projects/<slug>, so it must match a project slug.',
   experience: 'Timeline entries. "bullets" show by default; "more" appears behind "show more". Leave "when" empty to hide dates.',
+  education: 'Education entries, newest first. Each item: program, school, when.',
+  certificates: 'Certificates and transcripts. type is "Certificate" or "Transcript". file is a /assets/certificates/… PDF. verifyUrl is the issuer check link. courses[] is optional ({ name, status }).',
   projects: 'Case-study pages at /projects/<slug>. Set showInGrid + card to list one in the Projects grid. scene: forensic | call | insights | plate | forecast | arch.',
   skills: 'Filter groups for the Stack section. Each group: id, label, items[].',
   customSections: 'Add sections here and they render on the homepage automatically (before Contact). layout: "cards" or "list".'
 };
 const DEFAULTS = {
   site: window.DEFAULT_SITE.site, systems: window.DEFAULT_SITE.systems, experience: window.DEFAULT_SITE.experience,
+  education: window.DEFAULT_SITE.education || [], certificates: window.DEFAULT_SITE.certificates || [],
   skills: window.DEFAULT_SITE.skills, customSections: window.DEFAULT_SITE.customSections || [], projects: window.DEFAULT_PROJECTS
 };
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -106,7 +109,7 @@ async function save(){
 }
 
 /* ================= EDITOR (schema-less) ================= */
-const TITLE_KEYS = ['title', 'label', 'name', 'role', 'slug', 'h', 'id', 'k', 'heading', 'text'];
+const TITLE_KEYS = ['title', 'program', 'label', 'name', 'role', 'slug', 'h', 'id', 'k', 'heading', 'text'];
 function preview(v){
   if (Array.isArray(v)) return v.length + ' item' + (v.length === 1 ? '' : 's');
   if (v && typeof v === 'object') { for (const t of TITLE_KEYS) if (typeof v[t] === 'string' && v[t]) return v[t]; return Object.keys(v).length + ' fields'; }

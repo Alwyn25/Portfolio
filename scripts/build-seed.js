@@ -12,6 +12,7 @@ for (const f of ['assets/site-data.js', 'assets/projects-data.js']) {
 const S = ctx.window.DEFAULT_SITE, P = ctx.window.DEFAULT_PROJECTS;
 const rows = {
   site: S.site, systems: S.systems, experience: S.experience,
+  education: S.education || [], certificates: S.certificates || [],
   skills: S.skills, customSections: S.customSections || [], projects: P
 };
 
