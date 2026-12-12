@@ -175,6 +175,27 @@ test('an explicit preview list wins, and a script URL falls back to the PDF map'
   assert.match(html, /alt="Multi &quot;doc&quot; page 1"/);
 });
 
+test('a single preview is capped to the viewer height and is not blurred', () => {
+  const css = fs.readFileSync(path.join(root, 'assets/home.css'), 'utf8');
+  const imgRule = css.match(/\.pdf-page img\{[^}]+\}/);
+  assert.ok(imgRule, 'preview image rule exists');
+  assert.match(imgRule[0], /width:auto/);
+  assert.match(imgRule[0], /height:auto/);
+  assert.match(imgRule[0], /max-width:min\(100%/);
+  assert.match(imgRule[0], /max-height:calc\(100dvh/);
+  assert.match(imgRule[0], /object-fit:contain/);
+  assert.doesNotMatch(imgRule[0], /width:100%|filter:|blur\(|transform:/);
+  const dialog = css.match(/\.pdf-dialog\{[^}]+\}/);
+  assert.match(dialog[0], /width:fit-content/);
+  assert.match(dialog[0], /max-width:100%/);
+  assert.match(dialog[0], /max-height:100%/);
+  assert.match(dialog[0], /display:flex/);
+  assert.match(dialog[0], /flex-direction:column/);
+  const pages = css.match(/\.pdf-pages\{[^}]+\}/);
+  assert.match(pages[0], /overflow:hidden/);
+  assert.match(css, /\.pdf-bar h3\{[^}]*-webkit-line-clamp:2/);
+});
+
 test('the homepage modal is an image box, not a PDF frame', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(html, /id="pdfModal"/);
