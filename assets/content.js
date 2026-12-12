@@ -52,6 +52,24 @@
   const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   /* Only allow http(s), mailto, tel, root-relative and hash links. */
   const safeHref = h => { const s = String(h || '').trim(); return /^(https?:|mailto:|tel:|\/|#)/i.test(s) ? esc(s) : '#'; };
+  /* Image URLs for the certificate viewer. Reject protocol-relative and script URLs. */
+  const safeAssetUrl = h => {
+    const s = String(h || '').trim();
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^\/(?!\/)/.test(s)) return s;
+    return '';
+  };
+  /* Page images for a certificate. An explicit previews/preview list wins.
+     Otherwise the PDF `file` path is looked up in CERTIFICATE_PREVIEWS, so a
+     Supabase row that only stores the PDF still opens the committed images. */
+  function certificatePreviews(doc) {
+    const raw = doc && Array.isArray(doc.previews) ? doc.previews : (doc && doc.preview ? [doc.preview] : []);
+    const explicit = raw.map(safeAssetUrl).filter(Boolean);
+    if (explicit.length) return explicit;
+    const file = String(doc && doc.file || '').trim();
+    const found = (window.CERTIFICATE_PREVIEWS || {})[file];
+    return Array.isArray(found) ? found.map(safeAssetUrl).filter(Boolean) : [];
+  }
 
-  window.Content = { get: () => current, load, esc, rich, safeHref };
+  window.Content = { get: () => current, load, esc, rich, safeHref, certificatePreviews };
 })();

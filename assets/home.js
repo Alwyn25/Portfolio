@@ -62,7 +62,7 @@ function render(c){
       ${ed.school ? `<p class="co">${esc(ed.school)}</p>` : ''}
     </div>`).join('');
 
-  $('certificateList').innerHTML = (c.certificates || []).map(doc => {
+  $('certificateList').innerHTML = (c.certificates || []).map((doc, i) => {
     const wide = (doc.courses || []).length ? ' wide' : '';
     const badge = String(doc.type || 'Certificate').toLowerCase() === 'transcript' ? 'transcript' : 'certificate';
     const courses = doc.courses || [];
@@ -85,8 +85,7 @@ function render(c){
         ${doc.scale ? `<p class="scale">${esc(doc.scale)}</p>` : ''}` : ''}
       </div>
       <div class="cred-actions">
-        <button class="primary" type="button" data-pdf="${safeHref(doc.file)}" data-title="${esc(doc.title)}">Preview</button>
-        <a href="${safeHref(doc.file)}" target="_blank" rel="noopener">View PDF</a>
+        ${window.DocViewer.viewButton(i)}
         <a href="${safeHref(doc.file)}" download>Download</a>
         ${doc.verifyUrl ? `<a href="${safeHref(doc.verifyUrl)}" target="_blank" rel="noopener">Verify ↗</a>` : ''}
       </div>
@@ -287,34 +286,44 @@ function bind(c){
     const card = b.closest('.cred'); card.classList.toggle('open');
     b.textContent = card.classList.contains('open') ? '− hide results' : '+ course results';
   }));
-  /* certificate PDF preview */
-  document.querySelectorAll('[data-pdf]').forEach(b => b.addEventListener('click', () => openPdf(b.getAttribute('data-pdf'), b.getAttribute('data-title'))));
+  /* certificate / transcript viewer — stays on this page */
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    const doc = (c.certificates || [])[Number(b.getAttribute('data-view'))];
+    if (doc) openDoc(doc);
+  }));
+  (c.certificates || []).forEach(doc => {
+    window.Content.certificatePreviews(doc).forEach(src => { const img = new Image(); img.src = src; });
+  });
   onScroll();
 }
 
 const pdfModal = $('pdfModal');
 let pdfReturn = null;
-function openPdf(src, title){
-  if (!pdfModal || !src || src === '#') return;
+function viewerEls(){
+  return {
+    modal: pdfModal,
+    pages: $('pdfPages'),
+    titleEl: $('pdfModalTitle'),
+    esc,
+    previews: window.Content.certificatePreviews
+  };
+}
+function openDoc(doc){
+  if (!pdfModal || !doc) return;
   pdfReturn = document.activeElement;
-  $('pdfModalTitle').textContent = title || 'Document';
-  const frame = $('pdfFrame');
-  frame.src = src;
-  frame.title = (title || 'Document') + ' PDF preview';
-  pdfModal.hidden = false;
+  window.DocViewer.open(viewerEls(), doc);
   document.body.classList.add('modal-open');
   $('pdfClose').focus();
 }
-function closePdf(){
+function closeDoc(){
   if (!pdfModal || pdfModal.hidden) return;
-  pdfModal.hidden = true;
-  $('pdfFrame').src = 'about:blank';
+  window.DocViewer.close(viewerEls());
   document.body.classList.remove('modal-open');
   if (pdfReturn && pdfReturn.focus) pdfReturn.focus();
 }
 if (pdfModal) {
-  pdfModal.addEventListener('click', e => { if (e.target.closest('[data-pdf-close]')) closePdf(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closePdf(); });
+  pdfModal.addEventListener('click', e => { if (window.DocViewer.shouldClose(e.target)) closeDoc(); });
+  addEventListener('keydown', e => { if (window.DocViewer.onKey(e)) closeDoc(); });
 }
 
 /* ======================= BOOT ======================= */
