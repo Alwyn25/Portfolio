@@ -181,6 +181,7 @@ window.DEFAULT_SITE = {
       credentialId: "HNDPBJIA",
       verifyUrl: "https://www.mygreatlearning.com/certificate/HNDPBJIA",
       file: "/assets/certificates/great-lakes-pgp-data-science-engineering-transcript.pdf",
+      previews: ["/assets/certificates/previews/great-lakes-pgp-data-science-engineering-transcript-1.webp"],
       highlights: [
         "Alwyn Sebastian completed the program in January 2025."
       ],
@@ -211,6 +212,7 @@ window.DEFAULT_SITE = {
       credentialId: "FOQGCUXB",
       verifyUrl: "https://www.mygreatlearning.com/certificate/FOQGCUXB",
       file: "/assets/certificates/great-lakes-pgp-data-science-engineering-certificate.pdf",
+      previews: ["/assets/certificates/previews/great-lakes-pgp-data-science-engineering-certificate-1.webp"],
       highlights: [
         "Certificate of completion for the prescribed course of study in January 2025.",
         "Signed by Mr. Mohan Lakhamraju, Vice Chairman, and Dr Abhinanda Sarkar, Program Director."
@@ -225,6 +227,7 @@ window.DEFAULT_SITE = {
       credentialId: "DSA05478_32",
       verifyUrl: "https://skillsacademy.iitm.ac.in/iitprogram/pages/certificate/DSA05478_32.pdf",
       file: "/assets/certificates/iit-madras-code-advanced-certification-data-science-ai.pdf",
+      previews: ["/assets/certificates/previews/iit-madras-code-advanced-certification-data-science-ai-1.webp"],
       highlights: [
         "Certificate of Completion held from Dec-2021 to Sep-2022.",
         "Signed by Prof. K. Mangala Sunder, Programme Coordinator; Prof. Devendra Jalihal, Chairman, CODE IIT Madras; and Mr. Diwakar Chittora, Founder, IntelliPaat."

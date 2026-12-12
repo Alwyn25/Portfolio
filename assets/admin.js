@@ -11,7 +11,7 @@ const HINTS = {
   systems: 'Cards in the "Flagship systems" section. <slug> links to /projects/<slug>, so it must match a project slug.',
   experience: 'Timeline entries. "bullets" show by default; "more" appears behind "show more". Leave "when" empty to hide dates.',
   education: 'Education entries, newest first. Each item: program, school, when.',
-  certificates: 'Certificates and transcripts. type is "Certificate" or "Transcript". file is a /assets/certificates/… PDF. verifyUrl is the issuer check link. courses[] is optional ({ name, status }).',
+  certificates: 'Certificates and transcripts. type is "Certificate" or "Transcript". file is a /assets/certificates/… PDF. Optional previews is a list of image URLs shown by View; if it is omitted, known PDFs still open their committed page images. verifyUrl is the issuer check link. courses[] is optional ({ name, status }).',
   projects: 'Case-study pages at /projects/<slug>. Set showInGrid + card to list one in the Projects grid. scene: forensic | call | insights | plate | forecast | arch.',
   skills: 'Filter groups for the Stack section. Each group: id, label, items[].',
   customSections: 'Add sections here and they render on the homepage automatically (before Contact). layout: "cards" or "list".'
