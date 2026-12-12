@@ -28,6 +28,8 @@
       <a href="#about">About</a>
       <a href="#systems">Systems</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Stack</a>
       <a href="#contact">Contact</a>
@@ -69,16 +71,30 @@
     </div>
   </section>
 
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Education</h2></div>
+      <div class="timeline" id="educationList"></div>
+    </div>
+  </section>
+
+  <section id="certificates" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Certificates &amp; transcripts</h2></div>
+      <div class="creds" id="certificateList"></div>
+    </div>
+  </section>
+
   <section id="projects" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">04</span><h2>Projects</h2></div>
+      <div class="sec-head reveal"><span class="sec-num">06</span><h2>Projects</h2></div>
       <div class="grid" id="projectGrid"></div>
     </div>
   </section>
 
   <section id="skills" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">05</span><h2>Stack</h2></div>
+      <div class="sec-head reveal"><span class="sec-num">07</span><h2>Stack</h2></div>
       <div class="filters reveal" id="filters"></div>
       <div class="cloud reveal" id="cloud"></div>
     </div>
@@ -86,7 +102,7 @@
 
   <section id="writing" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">06</span><h2>Writing</h2></div>
+      <div class="sec-head reveal"><span class="sec-num">08</span><h2>Writing</h2></div>
       <div class="writing" id="writingList"></div>
     </div>
   </section>
@@ -100,7 +116,22 @@
 
 <footer><div class="wrap" id="footerBody"></div></footer>
 
-<noscript><div style="padding:24px;text-align:center;color:#8b95a3">This portfolio needs JavaScript. Email: alwyn.ds.engineer@gmail.com</div></noscript>
+<div id="pdfModal" class="pdf-modal" hidden>
+  <button class="pdf-backdrop" type="button" data-pdf-close aria-label="Close preview"></button>
+  <div class="pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-bar">
+      <h3 id="pdfModalTitle">Document</h3>
+      <button id="pdfClose" type="button" data-pdf-close>Close</button>
+    </div>
+    <iframe id="pdfFrame" title="Document PDF preview" src="about:blank"></iframe>
+  </div>
+</div>
+
+<noscript><div style="padding:24px;text-align:center;color:#8b95a3">This portfolio needs JavaScript to render. The certificate PDFs are still available:
+  <a href="/assets/certificates/great-lakes-pgp-data-science-engineering-certificate.pdf">Great Lakes certificate</a> ·
+  <a href="/assets/certificates/great-lakes-pgp-data-science-engineering-transcript.pdf">Great Lakes transcript</a> ·
+  <a href="/assets/certificates/iit-madras-code-advanced-certification-data-science-ai.pdf">IIT Madras CODE certificate</a>.
+  Email: alwyn.ds.engineer@gmail.com</div></noscript>
 <script src="/assets/site-data.js"></script>
 <script src="/assets/projects-data.js"></script>
 <script src="/assets/content.js"></script>

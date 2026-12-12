@@ -56,6 +56,43 @@ function render(c){
       ${(j.more || []).length ? '<button class="more" data-more>+ show more</button>' : ''}
     </div>`).join('');
 
+  $('educationList').innerHTML = (c.education || []).map(ed => `
+    <div class="job reveal">
+      <div class="job-top"><h3>${esc(ed.program)}</h3>${ed.when ? `<span class="when">${esc(ed.when)}</span>` : ''}</div>
+      ${ed.school ? `<p class="co">${esc(ed.school)}</p>` : ''}
+    </div>`).join('');
+
+  $('certificateList').innerHTML = (c.certificates || []).map(doc => {
+    const wide = (doc.courses || []).length ? ' wide' : '';
+    const badge = String(doc.type || 'Certificate').toLowerCase() === 'transcript' ? 'transcript' : 'certificate';
+    const courses = doc.courses || [];
+    const ids = [
+      doc.studentId ? `<span>Student ID <b>${esc(doc.studentId)}</b></span>` : '',
+      doc.credentialId ? `<span>Credential <b>${esc(doc.credentialId)}</b></span>` : ''
+    ].filter(Boolean).join('');
+    return `
+    <article class="cred${wide} reveal">
+      <div>
+        <div class="badge ${badge}">${esc(doc.type || 'Certificate')}</div>
+        <h3>${esc(doc.title)}</h3>
+        <p class="issuer">${esc(doc.issuer)}</p>
+        ${doc.detail ? `<p class="detail">${esc(doc.detail)}</p>` : ''}
+        ${doc.date ? `<p class="when">${esc(doc.date)}</p>` : ''}
+        ${ids ? `<div class="ids">${ids}</div>` : ''}
+        ${(doc.highlights || []).map(h => `<p class="note">${rich(h)}</p>`).join('')}
+        ${courses.length ? `<button class="more" type="button" data-courses>+ course results</button>
+        <ul class="courses">${courses.map(cr => `<li><span>${esc(cr.name)}</span><span class="st${String(cr.status).toLowerCase() === 'complete' ? ' complete' : ''}">${esc(cr.status)}</span></li>`).join('')}</ul>
+        ${doc.scale ? `<p class="scale">${esc(doc.scale)}</p>` : ''}` : ''}
+      </div>
+      <div class="cred-actions">
+        <button class="primary" type="button" data-pdf="${safeHref(doc.file)}" data-title="${esc(doc.title)}">Preview</button>
+        <a href="${safeHref(doc.file)}" target="_blank" rel="noopener">View PDF</a>
+        <a href="${safeHref(doc.file)}" download>Download</a>
+        ${doc.verifyUrl ? `<a href="${safeHref(doc.verifyUrl)}" target="_blank" rel="noopener">Verify ↗</a>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+
   $('projectGrid').innerHTML = (c.projects || []).filter(p => p.showInGrid && p.card).map(p => `
     <a class="card${p.card.wide ? ' wide' : ''} reveal tilt" href="/projects/${encodeURIComponent(p.slug)}">
       <div class="k"><span>${esc(p.card.k1)}</span><span>${esc(p.card.k2)}</span></div>
@@ -77,7 +114,7 @@ function render(c){
   $('customSections').innerHTML = custom.map((sec, i) => `
     <section id="${esc(sec.id || 'section-' + (i + 1))}" style="padding-top:0">
       <div class="wrap">
-        <div class="sec-head reveal"><span class="sec-num">${String(7 + i).padStart(2, '0')}</span><h2>${esc(sec.title)}</h2></div>
+        <div class="sec-head reveal"><span class="sec-num">${String(9 + i).padStart(2, '0')}</span><h2>${esc(sec.title)}</h2></div>
         ${sec.subtitle ? `<p class="reveal" style="color:var(--muted);max-width:680px;margin:-30px 0 36px">${rich(sec.subtitle)}</p>` : ''}
         <div class="${sec.layout === 'list' ? 'principles' : 'writing'}">${(sec.items || []).map(it => sec.layout === 'list'
           ? `<li class="reveal" style="list-style:none"><span>${esc(it.tag || '')}</span>${it.href ? `<a href="${safeHref(it.href)}" target="_blank" rel="noopener"><b>${esc(it.title)}</b></a>` : `<b>${esc(it.title)}</b>`}${it.text ? ` — ${rich(it.text)}` : ''}</li>`
@@ -88,7 +125,7 @@ function render(c){
   const ct = s.contact;
   $('contactBody').innerHTML = `
     ${ph.contact && ph.contact.src ? `<div class="contact-photo"><img src="${safeHref(ph.contact.src)}" alt="${esc(ph.contact.alt)}" loading="lazy" decoding="async"></div>` : ''}
-    <div class="sec-num" style="margin-bottom:20px">${String(7 + custom.length).padStart(2, '0')} · contact</div>
+    <div class="sec-num" style="margin-bottom:20px">${String(9 + custom.length).padStart(2, '0')} · contact</div>
     <h2><a href="mailto:${esc(ct.email)}">${esc(ct.heading)}</a></h2>
     <p>${rich(ct.text)}</p>
     <div class="socials">
@@ -245,7 +282,39 @@ function bind(c){
     const j = b.closest('.job'); j.classList.toggle('open');
     b.textContent = j.classList.contains('open') ? '− show less' : '+ show more'; onScroll();
   }));
+  /* transcript course results */
+  document.querySelectorAll('[data-courses]').forEach(b => b.addEventListener('click', () => {
+    const card = b.closest('.cred'); card.classList.toggle('open');
+    b.textContent = card.classList.contains('open') ? '− hide results' : '+ course results';
+  }));
+  /* certificate PDF preview */
+  document.querySelectorAll('[data-pdf]').forEach(b => b.addEventListener('click', () => openPdf(b.getAttribute('data-pdf'), b.getAttribute('data-title'))));
   onScroll();
+}
+
+const pdfModal = $('pdfModal');
+let pdfReturn = null;
+function openPdf(src, title){
+  if (!pdfModal || !src || src === '#') return;
+  pdfReturn = document.activeElement;
+  $('pdfModalTitle').textContent = title || 'Document';
+  const frame = $('pdfFrame');
+  frame.src = src;
+  frame.title = (title || 'Document') + ' PDF preview';
+  pdfModal.hidden = false;
+  document.body.classList.add('modal-open');
+  $('pdfClose').focus();
+}
+function closePdf(){
+  if (!pdfModal || pdfModal.hidden) return;
+  pdfModal.hidden = true;
+  $('pdfFrame').src = 'about:blank';
+  document.body.classList.remove('modal-open');
+  if (pdfReturn && pdfReturn.focus) pdfReturn.focus();
+}
+if (pdfModal) {
+  pdfModal.addEventListener('click', e => { if (e.target.closest('[data-pdf-close]')) closePdf(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closePdf(); });
 }
 
 /* ======================= BOOT ======================= */

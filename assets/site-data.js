@@ -140,6 +140,98 @@ window.DEFAULT_SITE = {
     { role: "Visiting Faculty", company: "Amarjyothi Academy", when: "Jan 2019 — Dec 2021", bullets: ["Taught **200+ students** for IIT-JAM and CSIR-NET; **75%** achieved top-tier ranks."], more: [] }
   ],
 
+  /* Newest first. Wording matches Alwyn's education sheet. */
+  education: [
+    {
+      program: "Post Graduate Program in Data Science and Engineering",
+      school: "Great Lakes Executive Learning | Great Lakes Institute of Management, Bengaluru",
+      when: "Jun 2024 – Jan 2025"
+    },
+    {
+      program: "Certification in Data Science and AI",
+      school: "CODE, IIT Madras, Chennai",
+      when: "Dec 2021 – Sep 2022"
+    },
+    {
+      program: "Integrated Masters in Physics",
+      school: "University of Hyderabad, Hyderabad",
+      when: "2013 – 2018"
+    },
+    {
+      program: "12th",
+      school: "S.V.H.S.S, Palemad",
+      when: "2010 – 2012"
+    },
+    {
+      program: "10th",
+      school: "S.V.H.S, Palemad",
+      when: "2009 – 2010"
+    }
+  ],
+
+  /* Original documents in assets/certificates/. Only facts printed on each PDF
+     (or encoded in its QR / barcode) are included. */
+  certificates: [
+    {
+      type: "Transcript",
+      title: "Post Graduate Program in Data Science and Engineering",
+      issuer: "Great Lakes Executive Learning",
+      date: "7th March 2025",
+      studentId: "ZAEOU9KV0W",
+      credentialId: "HNDPBJIA",
+      verifyUrl: "https://www.mygreatlearning.com/certificate/HNDPBJIA",
+      file: "/assets/certificates/great-lakes-pgp-data-science-engineering-transcript.pdf",
+      highlights: [
+        "Alwyn Sebastian completed the program in January 2025."
+      ],
+      scale: "Complete: 60% and above but below 80%. Excel: 80% and above.",
+      courses: [
+        { name: "Introduction to Analytics", status: "Excel" },
+        { name: "Database Management Systems - I", status: "Complete" },
+        { name: "Database Management Systems - II", status: "Complete" },
+        { name: "Introduction to Visualization", status: "Excel" },
+        { name: "Introduction to Python Programming", status: "Excel" },
+        { name: "Python for Data Science", status: "Excel" },
+        { name: "Exploratory Data Analysis using Python", status: "Excel" },
+        { name: "Statistics for Machine Learning", status: "Excel" },
+        { name: "Supervised Learning 1", status: "Excel" },
+        { name: "Supervised Learning 2", status: "Excel" },
+        { name: "Unsupervised Learning", status: "Excel" },
+        { name: "ETL", status: "Excel" },
+        { name: "Capstone Project", status: "Excel" },
+        { name: "Introduction to GenAI", status: "Excel" }
+      ]
+    },
+    {
+      type: "Certificate",
+      title: "Post Graduate Program in Data Science and Engineering",
+      issuer: "Great Lakes Executive Learning",
+      date: "January 2025",
+      studentId: "ZAEOU9KV0W",
+      credentialId: "FOQGCUXB",
+      verifyUrl: "https://www.mygreatlearning.com/certificate/FOQGCUXB",
+      file: "/assets/certificates/great-lakes-pgp-data-science-engineering-certificate.pdf",
+      highlights: [
+        "Certificate of completion for the prescribed course of study in January 2025.",
+        "Signed by Mr. Mohan Lakhamraju, Vice Chairman, and Dr Abhinanda Sarkar, Program Director."
+      ]
+    },
+    {
+      type: "Certificate",
+      title: "Advanced Certification in Data Science and AI",
+      issuer: "Centre for Outreach and Digital Education (CODE), IIT Madras",
+      detail: "Digital Skills Academy's Programme · IntelliPaat",
+      date: "Dec-2021 to Sep-2022",
+      credentialId: "DSA05478_32",
+      verifyUrl: "https://skillsacademy.iitm.ac.in/iitprogram/pages/certificate/DSA05478_32.pdf",
+      file: "/assets/certificates/iit-madras-code-advanced-certification-data-science-ai.pdf",
+      highlights: [
+        "Certificate of Completion held from Dec-2021 to Sep-2022.",
+        "Signed by Prof. K. Mangala Sunder, Programme Coordinator; Prof. Devendra Jalihal, Chairman, CODE IIT Madras; and Mr. Diwakar Chittora, Founder, IntelliPaat."
+      ]
+    }
+  ],
+
   /* Generic sections you can add from /admin without code changes.
      Shape: { id, title, subtitle, layout: "cards" | "list", items: [{ tag, title, text, href }] } */
   customSections: [],
